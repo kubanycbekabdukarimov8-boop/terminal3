@@ -25,14 +25,14 @@ export function TopBar({
     <header className="top-bar">
       <div className="brand-block">
         <img
-          src="/brand/token-city.gif"
+          src="/brand/terminal3-logo.png"
           alt=""
-          width={118}
-          height={53}
+          width={44}
+          height={44}
           className="brand-mark"
         />
         <div>
-          <div className="brand">Token City</div>
+          <div className="brand">Terminal 3</div>
           <div className="brand-sub">Pozuelo de Alarcón · proposed city pilot</div>
         </div>
         <span className="badge">Investor demo · simulated data</span>

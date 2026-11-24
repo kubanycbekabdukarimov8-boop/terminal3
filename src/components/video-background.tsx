@@ -39,7 +39,7 @@ export function VideoBackground() {
         src={HERO_SRC}
         className="absolute top-1/2 left-1/2 h-[108%] w-[108%] -translate-x-1/2 -translate-y-1/2 object-cover blur-[6px]"
       />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.28)_0%,rgba(0,0,0,0.12)_48%,rgba(0,0,0,0.45)_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(16,35,63,0.18)_0%,rgba(16,35,63,0.08)_48%,rgba(8,16,32,0.38)_100%)]" />
     </div>
   )
 }

@@ -265,7 +265,7 @@ export const MapView = forwardRef<
               {
                 id: a.id,
                 points: mov.path,
-                color: a.role === "police" ? "#1a3358" : a.role === "doctor" ? "#6b4c9a" : "#1f7a72",
+                color: a.role === "police" ? "#8eb4e8" : a.role === "doctor" ? "#6b4c9a" : "#1f7a72",
               },
             ]
           })
@@ -341,7 +341,7 @@ export const MapView = forwardRef<
           <span style={{ color: "#6b4c9a" }}>◆</span> Doctors (D)
         </div>
         <div>
-          <span style={{ color: "#1a3358" }}>▲</span> Police
+          <span style={{ color: "#8eb4e8" }}>▲</span> Police
         </div>
         <div>
           <span style={{ color: "#b23b3b" }}>▣</span> Facilities

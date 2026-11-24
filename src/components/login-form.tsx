@@ -156,18 +156,21 @@ export function LoginForm() {
   return (
     <section className="sign-in-glass gate w-full rounded-[28px] px-5 py-8 sm:px-8 sm:py-10">
       <VitalityLogo />
-      <h1 className="mt-2 text-center text-2xl font-semibold tracking-tight text-white">
+      <p className="mt-1 text-center text-[11px] font-semibold tracking-[0.22em] text-[#3d6d8c] uppercase">
+        terminal3.io
+      </p>
+      <h1 className="mt-4 text-center text-[1.7rem] font-semibold tracking-tight text-[#10233f]">
         Sign in
       </h1>
       <style>{`
         @keyframes string-blink {
           0%, 100% { opacity: 1; }
-          50% { opacity: 0.25; }
+          50% { opacity: 0.55; }
         }
       `}</style>
       <div className="mx-auto mt-3 max-w-[36ch] text-center">
         <p
-          className="text-sm font-semibold leading-6 text-white"
+          className="text-sm font-semibold leading-6 text-[#10233f]"
           style={{ animation: "string-blink 2.2s ease-in-out infinite" }}
         >
           Use your 24-character login token.
@@ -178,12 +181,12 @@ export function LoginForm() {
         <input type="hidden" name="token" value={value} />
 
         <div className="flex items-center justify-between gap-3">
-          <label id="token-label" className="text-sm font-medium text-white">
+          <label id="token-label" className="text-sm font-medium text-[#10233f]">
             Login token
           </label>
-          <p className="font-mono text-xs tabular-nums text-white/80">
+          <p className="font-mono text-xs tabular-nums text-[#3d6d8c]">
             {value.length}
-            <span className="text-white/45"> / {TOKEN_LENGTH}</span>
+            <span className="text-[#8aa4b8]"> / {TOKEN_LENGTH}</span>
           </p>
         </div>
 
@@ -199,7 +202,7 @@ export function LoginForm() {
               const end = start + GROUP_SIZE - 1
               return (
                 <label key={start} className="block">
-                  <span className="mb-1.5 block text-center text-[11px] font-medium tracking-wide text-white/55">
+                  <span className="mb-1.5 block text-center text-[11px] font-medium tracking-wide text-[#1c3d5c]">
                     {start}–{end}
                   </span>
                   <input
@@ -221,8 +224,8 @@ export function LoginForm() {
                     onPaste={onPaste}
                     onBeforeInput={onBeforeInput}
                     onKeyDown={(event) => onKeyDown(index, event)}
-                    className={`h-14 w-full rounded-xl border border-white/20 bg-white/10 text-center font-mono text-base text-white outline-none transition focus:border-white focus:bg-white/15 focus:ring-2 focus:ring-white/25 ${
-                      error ? "border-[#ffb4b4]" : ""
+                    className={`h-14 w-full rounded-xl border border-white/70 bg-white/55 text-center font-mono text-base text-[#10233f] outline-none transition focus:border-[#10233f] focus:bg-white/75 focus:ring-2 focus:ring-[#7eb6d9]/40 ${
+                      error ? "border-[#c44545]" : ""
                     }`}
                   />
                 </label>
@@ -232,14 +235,14 @@ export function LoginForm() {
         </div>
 
         <div className="mt-3 space-y-2">
-          <p id="token-hint" className="text-sm leading-5 text-white/70">
+          <p id="token-hint" className="text-sm leading-5 text-[#1c3d5c]">
             {hintFor(value.length)}
           </p>
           <div className="flex justify-end gap-4 text-sm">
             {value.length > 0 ? (
               <button
                 type="button"
-                className="font-medium text-white underline-offset-2 hover:underline"
+                className="font-medium text-[#2f6f9a] underline-offset-2 hover:underline"
                 onClick={() => {
                   write("")
                   focusGroup(0)
@@ -250,7 +253,7 @@ export function LoginForm() {
             ) : null}
             <button
               type="button"
-              className="font-medium text-white underline-offset-2 hover:underline"
+              className="font-medium text-[#2f6f9a] underline-offset-2 hover:underline"
               aria-pressed={visible}
               onClick={() => setVisible((current) => !current)}
             >
@@ -260,7 +263,7 @@ export function LoginForm() {
         </div>
 
         {error ? (
-          <p id="token-error" role="alert" className="mt-3 text-sm text-[#ffb4b4]">
+          <p id="token-error" role="alert" className="mt-3 text-sm text-[#b42318]">
             {error}
           </p>
         ) : null}
@@ -270,14 +273,14 @@ export function LoginForm() {
           disabled={!ready}
           className={`mt-6 flex h-12 w-full items-center justify-center rounded-full border text-sm font-medium transition ${
             ready
-              ? "border-transparent bg-white text-black hover:bg-neutral-200"
-              : "cursor-not-allowed border-white/15 bg-white/10 text-white/35"
+              ? "border-transparent bg-[#10233f] text-white hover:bg-[#1b365c]"
+              : "cursor-not-allowed border-white/50 bg-white/35 text-[#3d5568]"
           }`}
         >
           {pending ? "Checking" : "Sign in"}
         </button>
       </form>
-      <p className="mt-6 text-center text-sm font-semibold leading-6 text-white">
+      <p className="mt-6 text-center text-xl font-semibold leading-7 text-[#10233f]">
         Contact the hiring team to get this token.
       </p>
     </section>

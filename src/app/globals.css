@@ -49,18 +49,18 @@ body {
 }
 
 .sign-in-glass {
-  background: rgba(8, 8, 10, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.42);
   box-shadow:
-    0 24px 70px rgba(0, 0, 0, 0.48),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    0 24px 70px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
   backdrop-filter: blur(22px);
-  color: #f7f7f7;
+  color: #10233f;
 }
 
 ::selection {
-  background: #ffffff;
-  color: #0a0a0a;
+  background: #10233f;
+  color: #ffffff;
 }
 
 .gate {
@@ -104,9 +104,9 @@ body {
 .sign-in-glass input:-webkit-autofill,
 .sign-in-glass input:-webkit-autofill:hover,
 .sign-in-glass input:-webkit-autofill:focus {
-  -webkit-text-fill-color: #f7f7f7;
-  caret-color: #f7f7f7;
-  box-shadow: 0 0 0 1000px #1a1a1a inset;
+  -webkit-text-fill-color: #10233f;
+  caret-color: #10233f;
+  box-shadow: 0 0 0 1000px #ffffff inset;
 }
 
 @media (prefers-reduced-motion: reduce) {

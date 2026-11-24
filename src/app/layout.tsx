@@ -13,13 +13,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Token City",
-  description: "Sign in to Token City with your 24-character login token.",
+  title: "Terminal 3",
+  description: "Sign in to Terminal 3 with your 24-character login token.",
   robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
+  themeColor: "#10233f",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

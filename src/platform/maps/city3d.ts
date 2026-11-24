@@ -8,16 +8,16 @@ type MlMap = import('maplibre-gl').Map;
 type MlMarker = import('maplibre-gl').Marker;
 type GeoJSONSource = import('maplibre-gl').GeoJSONSource;
 
-const STYLE = 'https://tiles.openfreemap.org/styles/liberty';
+const STYLE = 'https://tiles.openfreemap.org/styles/dark';
 
 const KIND_COLOR: Record<MarkerSpec['kind'], string> = {
 	member: '#3b6ea5',
 	helper: '#2f8f6b',
 	nurse: '#1f7a72',
 	doctor: '#6b4c9a',
-	police: '#1a3358',
+	police: '#8eb4e8',
 	hospital: '#b23b3b',
-	police_base: '#1a3358',
+	police_base: '#8eb4e8',
 	care_hub: '#2f8f6b',
 	ambulance: '#c45c26',
 	incident: '#d64545'
@@ -141,7 +141,7 @@ export class City3DMapAdapter implements MapAdapter {
 		const note = document.createElement('div');
 		note.textContent = '3D city · drag the compass to tilt · right-drag to turn';
 		note.style.cssText =
-			'position:absolute;left:12px;bottom:28px;z-index:2;max-width:min(420px,70%);background:rgba(255,255,255,.92);border:1px solid #d5dde6;padding:4px 8px;font:11px/1.3 "Source Sans 3",system-ui,sans-serif;color:#1a3358;border-radius:4px;pointer-events:none;';
+			'position:absolute;left:12px;bottom:28px;z-index:2;max-width:min(420px,70%);background:rgba(14,16,20,.88);border:1px solid rgba(255,255,255,.14);padding:4px 8px;font:11px/1.3 system-ui,sans-serif;color:#e8edf2;border-radius:4px;pointer-events:none;';
 		container.appendChild(note);
 
 		this.resizeObserver = new ResizeObserver(() => map.resize());
@@ -210,8 +210,8 @@ export class City3DMapAdapter implements MapAdapter {
 					minzoom: 15,
 					filter: ['!=', ['get', 'hide_3d'], true],
 					paint: {
-						'fill-extrusion-color': '#e7e2da',
-						'fill-extrusion-opacity': 0.92,
+						'fill-extrusion-color': '#3c4654',
+						'fill-extrusion-opacity': 0.96,
 						'fill-extrusion-height': [
 							'interpolate',
 							['linear'],
@@ -238,7 +238,7 @@ export class City3DMapAdapter implements MapAdapter {
 				id: 'vg-paths',
 				type: 'line',
 				source: 'vg-paths',
-				paint: { 'line-color': '#5c6b7a', 'line-width': 1.25, 'line-opacity': 0.35 }
+				paint: { 'line-color': '#9aafc4', 'line-width': 1.25, 'line-opacity': 0.55 }
 			});
 		}
 		if (!map.getSource('vg-routes')) {
@@ -265,7 +265,7 @@ export class City3DMapAdapter implements MapAdapter {
 					'circle-radius': ['get', 'radius'],
 					'circle-color': ['get', 'color'],
 					'circle-stroke-width': 1,
-					'circle-stroke-color': ['case', ['==', ['get', 'selected'], 1], '#0b1f33', '#ffffff'],
+					'circle-stroke-color': ['case', ['==', ['get', 'selected'], 1], '#ffffff', '#b7c6d6'],
 					'circle-pitch-alignment': 'map'
 				}
 			});
