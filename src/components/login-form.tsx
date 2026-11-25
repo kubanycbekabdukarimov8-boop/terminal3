@@ -33,7 +33,7 @@ export function LoginForm() {
   const [hideError, setHideError] = useState(false)
   const wasPending = useRef(false)
   const fields = useRef<Array<HTMLInputElement | null>>([])
-  const pastedLength = useRef(0)
+  const skipChange = useRef(false)
   const error = hideError ? null : state.error
   const groups = splitToken(value)
   const ready = value.length === TOKEN_LENGTH && !pending
@@ -74,61 +74,46 @@ export function LoginForm() {
     focusGroup(Math.floor(token.length / GROUP_SIZE))
   }
 
-  function spreadToken(raw: string) {
-    const token = write(raw)
-    pastedLength.current = token.length
+  function textInBoxes(overrideIndex = -1, overrideValue = "") {
+    return fields.current
+      .map((field, index) => normalizeToken(index === overrideIndex ? overrideValue : (field?.value ?? "")))
+      .join("")
+  }
+
+  function show(token: string) {
+    const parts = splitToken(token)
+    fields.current.forEach((field, index) => {
+      if (field) field.value = parts[index] ?? ""
+    })
     focusFor(token)
   }
 
-  function onGroupChange(index: number, raw: string) {
-    const cleaned = normalizeToken(raw)
-    if (pastedLength.current > GROUP_SIZE && cleaned.length < pastedLength.current) {
-      pastedLength.current = 0
-      return
-    }
-    pastedLength.current = 0
-    const current = groups[index]
-
-    if (cleaned.length > GROUP_SIZE) {
-      spreadToken(cleaned)
-      return
-    }
-
-    if (cleaned.length > current.length && index * GROUP_SIZE > value.length) {
-      const token = write(value + cleaned)
-      focusFor(token)
-      return
-    }
-
-    const parts = splitToken(value)
-    parts[index] = cleaned
-    write(parts.join(""))
-    if (cleaned.length === GROUP_SIZE && index < GROUP_COUNT - 1) {
-      focusGroup(index + 1)
-    }
+  function commit(overrideIndex = -1, overrideValue = "") {
+    const token = write(textInBoxes(overrideIndex, overrideValue))
+    show(token)
+    return token
   }
 
-  function onPaste(event: React.ClipboardEvent<HTMLInputElement>) {
+  function onGroupChange(index: number, raw: string) {
+    if (skipChange.current) {
+      skipChange.current = false
+      show(textInBoxes())
+      return
+    }
+    commit(index, raw)
+  }
+
+  function onPaste(index: number, event: React.ClipboardEvent<HTMLInputElement>) {
     const pasted =
       event.clipboardData.getData("text/plain") ||
       event.clipboardData.getData("text")
     const cleaned = normalizeToken(pasted)
     if (!cleaned) return
     event.preventDefault()
-    spreadToken(cleaned)
-  }
-
-  function onBeforeInput(
-    event: React.FormEvent<HTMLInputElement>,
-  ) {
-    const native = event.nativeEvent as InputEvent
-    if (native.inputType !== "insertFromPaste" && native.inputType !== "insertFromDrop") {
-      return
-    }
-    const cleaned = normalizeToken(native.data ?? "")
-    if (cleaned.length <= GROUP_SIZE) return
-    event.preventDefault()
-    spreadToken(cleaned)
+    skipChange.current = true
+    const before = textInBoxes().slice(0, index * GROUP_SIZE)
+    const token = write(before + cleaned)
+    show(token)
   }
 
   function onKeyDown(index: number, event: React.KeyboardEvent<HTMLInputElement>) {
@@ -216,13 +201,12 @@ export function LoginForm() {
                     spellCheck={false}
                     autoComplete="off"
                     inputMode="text"
-                    maxLength={index === 0 ? TOKEN_LENGTH : GROUP_SIZE}
+                    maxLength={TOKEN_LENGTH}
                     type={visible ? "text" : "password"}
                     aria-label={`Characters ${start} to ${end}`}
                     aria-invalid={error ? true : undefined}
                     onChange={(event) => onGroupChange(index, event.target.value)}
-                    onPaste={onPaste}
-                    onBeforeInput={onBeforeInput}
+                    onPaste={(event) => onPaste(index, event)}
                     onKeyDown={(event) => onKeyDown(index, event)}
                     className={`h-14 w-full rounded-xl border border-white/70 bg-white/55 text-center font-mono text-base text-[#10233f] outline-none transition focus:border-[#10233f] focus:bg-white/75 focus:ring-2 focus:ring-[#7eb6d9]/40 ${
                       error ? "border-[#c44545]" : ""
